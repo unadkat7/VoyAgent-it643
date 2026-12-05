@@ -11,6 +11,26 @@ import {
 } from "lucide-react";
 import BrandLogo from "@/components/layout/BrandLogo";
 import LandingStickyCta from "@/components/layout/LandingStickyCta";
+import { SITE_URL } from "@/lib/site";
+
+const googleSiteVerification = process.env.GOOGLE_SITE_VERIFICATION;
+
+export const metadata = {
+  title: "VoyAgent | AI Travel Planner for Budget Trips",
+  description:
+    "Plan a trip around your budget with VoyAgent. Get flight and stay recommendations, a day-by-day itinerary, and an interactive trip map.",
+  alternates: { canonical: SITE_URL },
+  ...(googleSiteVerification && {
+    verification: { google: googleSiteVerification },
+  }),
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "VoyAgent",
+  url: SITE_URL,
+};
 
 const PIPELINE_STEPS = [
   {
@@ -60,6 +80,12 @@ const TRUST_PILLARS = [
 export default function LandingPage() {
   return (
     <div className="min-h-screen bg-bg text-ink font-sans">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(websiteJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       {/* ── Sticky Editorial Navbar ── */}
       <nav className="sticky top-0 z-30 bg-bg/88 backdrop-blur-md border-b border-border">
         <div className="max-w-6xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between gap-4">
@@ -102,7 +128,7 @@ export default function LandingPage() {
                 Your next trip, <span className="italic text-primary-hover">within budget.</span>
               </h1>
               <p className="max-w-lg text-base sm:text-lg text-muted leading-relaxed">
-                Tell us where you want to go and what you want to spend. Get stays, flights, and a day-by-day itinerary in rupees.
+                Tell VoyAgent where you want to go and what you want to spend. Get stays, flights, and a day-by-day itinerary in rupees.
               </p>
 
               <div id="hero-cta" className="flex flex-wrap items-center gap-3 pt-1">

@@ -27,6 +27,7 @@ Free tiers: **MongoDB Atlas** (database) and **Vercel** (frontend, backend and a
    | `NODE_ENV` | `production` |
    | `ENVIRONMENT` | `production` |
    | `NEXT_PUBLIC_API_URL` | `/api` |
+   | `GOOGLE_SITE_VERIFICATION` | Optional Google Search Console HTML tag content |
    | `GROQ_API_KEY` | Groq key (primary LLM) |
    | `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` | Optional fallback LLM |
    | `SEARCHAPI_KEY` | Optional live Hotels and Flights |
@@ -53,6 +54,13 @@ On the Hobby plan a function may run for up to 300 seconds. The backend waits up
 
   Running it again resets the password.
 - Sign in as the admin and open `/admin`. Every few days, add a row and a screenshot to `USAGE_EVIDENCE.md`.
+
+## 4. Google Search
+
+1. In Vercel, confirm that `voyagent-it643.vercel.app` points to the active production deployment. Check that `/`, `/robots.txt`, and `/sitemap.xml` return HTTP 200 without signing in. The production homepage must be indexable and preview deployments must return `X-Robots-Tag: noindex`.
+2. In [Google Search Console](https://search.google.com/search-console/), use the URL-prefix property `https://voyagent-it643.vercel.app/`. If using HTML tag verification, set `GOOGLE_SITE_VERIFICATION` to the tag's `content` value in Vercel Production and redeploy before verifying.
+3. Submit `/sitemap.xml`. Run URL Inspection on the homepage, check that the live URL is eligible for indexing, and request indexing.
+4. After Google processes the homepage, confirm its indexed status and Google-selected canonical URL in URL Inspection. Use the Performance report to track homepage impressions and clicks for `voyagent` and `voyagent ai travel planner`.
 
 ## Known limits
 
